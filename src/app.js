@@ -1,4 +1,3 @@
-
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -17,21 +16,29 @@ app.disable("x-powered-by");
 
 app.use(helmet());
 
+// Configuración CORS: desarrollo y producción
 app.use(
   cors({
-    origin: env.frontendUrl,
-    methods: ["GET", "POST"],
+    origin: [
+      env.frontendUrl,
+      "http://localhost:5173",
+      "http://127.0.0.1:5173",
+      "https://universidad-frontend-hazel.vercel.app",
+    ].filter(Boolean),
+    methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
 
 app.use(express.json({ limit: "1mb" }));
 
+// URL del modelo de Machine Learning
 const MODEL_API_URL = (
   process.env.MODEL_API_URL ||
   "https://universidad-modelo.onrender.com"
 ).replace(/\/+$/, "");
 
+// Ruta principal
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -87,6 +94,7 @@ app.post("/api/model/predict", async (req, res) => {
 // Rutas existentes
 app.use("/api", routes);
 
+// Manejo de errores
 app.use(notFound);
 app.use(errorHandler);
 
