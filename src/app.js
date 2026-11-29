@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -26,6 +27,11 @@ app.use(
 
 app.use(express.json({ limit: "1mb" }));
 
+const MODEL_API_URL = (
+  process.env.MODEL_API_URL ||
+  "https://universidad-modelo.onrender.com"
+).replace(/\/+$/, "");
+
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -35,6 +41,50 @@ app.get("/", (req, res) => {
   });
 });
 
+// Obtener características del modelo
+app.get("/api/model/features", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${MODEL_API_URL}/features`
+    );
+
+    const data = await response.json();
+
+    return res.status(response.status).json(data);
+  } catch (error) {
+    return res.status(503).json({
+      success: false,
+      message: "No se pudo conectar con el modelo",
+    });
+  }
+});
+
+// Realizar predicciones con Machine Learning
+app.post("/api/model/predict", async (req, res) => {
+  try {
+    const response = await fetch(
+      `${MODEL_API_URL}/predict`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(req.body),
+      }
+    );
+
+    const data = await response.json();
+
+    return res.status(response.status).json(data);
+  } catch (error) {
+    return res.status(503).json({
+      success: false,
+      message: "Error al conectar con el modelo de IA",
+    });
+  }
+});
+
+// Rutas existentes
 app.use("/api", routes);
 
 app.use(notFound);
