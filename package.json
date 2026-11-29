@@ -1,0 +1,30 @@
+{
+  "name": "universidad-backend-",
+  "version": "1.0.0",
+  "description": "API REST para el proyecto final de Machine Learning - SENATI.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rola5064/universidad-Backend-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/rola5064/universidad-Backend-/issues"
+  },
+  "homepage": "https://github.com/rola5064/universidad-Backend-#readme",
+  "dependencies": {
+    "axios": "^1.21.1",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "zod": "^4.6.7"
+  }
+}
